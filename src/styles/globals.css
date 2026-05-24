@@ -1,0 +1,621 @@
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   Browser Compatibility & Reset
+   ============================================ */
+
+/* Ensure consistent box-sizing across browsers */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+
+/* Smooth scrolling for all browsers */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%; /* iOS Safari */
+  -ms-text-size-adjust: 100%; /* IE/Edge */
+}
+
+/* Remove default margins */
+body,
+h1, h2, h3, h4, h5, h6,
+p, blockquote, pre,
+dl, dd, ol, ul,
+figure, fieldset, legend {
+  margin: 0;
+}
+
+/* Smooth transitions (with browser prefixes) */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-transition-property: background-color, border-color, color, fill, stroke;
+  -webkit-transition-duration: 500ms;
+  -webkit-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  -moz-transition-property: background-color, border-color, color, fill, stroke;
+  -moz-transition-duration: 500ms;
+  -moz-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+  --font-size: 16px;
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --input-background: #ffffff;
+  --switch-background: #e5e5e5;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #d4d4d4;
+  --chart-1: #737373;
+  --chart-2: #525252;
+  --chart-3: #404040;
+  --chart-4: #262626;
+  --chart-5: #171717;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #0a0a0a;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #d4d4d4;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #fafafa;
+  --card: #0a0a0a;
+  --card-foreground: #fafafa;
+  --popover: #0a0a0a;
+  --popover-foreground: #fafafa;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #171717;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #171717;
+  --accent-foreground: #fafafa;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --border: #262626;
+  --input: #171717;
+  --input-background: #0a0a0a;
+  --ring: #404040;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #737373;
+  --chart-2: #525252;
+  --chart-3: #404040;
+  --chart-4: #262626;
+  --chart-5: #171717;
+  --sidebar: #000000;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #171717;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #262626;
+  --sidebar-ring: #404040;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Obsidian Markdown Styles */
+.obsidian-markdown {
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+.obsidian-markdown h1,
+.obsidian-markdown h2,
+.obsidian-markdown h3 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.dark .obsidian-markdown h1,
+.dark .obsidian-markdown h2,
+.dark .obsidian-markdown h3 {
+  color: #ffffff;
+}
+
+.obsidian-markdown:not(.dark) h1,
+.obsidian-markdown:not(.dark) h2,
+.obsidian-markdown:not(.dark) h3 {
+  color: #0a0a0a;
+}
+
+.obsidian-markdown p {
+  margin-bottom: 1em;
+}
+
+/* Obsidian markdown code styling */
+.obsidian-markdown code.inline-code {
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.dark .obsidian-markdown code.inline-code {
+  background-color: rgba(20, 20, 20, 0.9);
+  color: #10b981;
+  border: 1px solid #2a2a2a;
+}
+
+.obsidian-markdown:not(.dark) code.inline-code {
+  background-color: #f5f5f5;
+  color: #e11d48;
+  border: 1px solid #d4d4d4;
+}
+
+.obsidian-markdown pre {
+  border-radius: 8px;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.dark .obsidian-markdown pre {
+  background-color: #0d0d0d;
+  border: 1px solid #2a2a2a;
+}
+
+.obsidian-markdown:not(.dark) pre {
+  background-color: #fafafa;
+  border: 1px solid #e5e5e5;
+}
+
+.obsidian-markdown pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.875em;
+  line-height: 1.5;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.dark .obsidian-markdown pre code {
+  color: #d4d4d4;
+}
+
+.obsidian-markdown:not(.dark) pre code {
+  color: #262626;
+}
+
+/* Syntax highlighting colors - Obsidian-inspired */
+.dark .obsidian-markdown .keyword {
+  color: #c792ea;
+}
+
+.obsidian-markdown:not(.dark) .keyword {
+  color: #dc2626;
+}
+
+.dark .obsidian-markdown .string {
+  color: #c3e88d;
+}
+
+.obsidian-markdown:not(.dark) .string {
+  color: #059669;
+}
+
+.dark .obsidian-markdown .number {
+  color: #f78c6c;
+}
+
+.obsidian-markdown:not(.dark) .number {
+  color: #7c3aed;
+}
+
+.dark .obsidian-markdown .comment {
+  color: #546e7a;
+  font-style: italic;
+}
+
+.obsidian-markdown:not(.dark) .comment {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Obsidian markdown tables */
+.obsidian-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.875em;
+}
+
+.obsidian-markdown th,
+.obsidian-markdown td {
+  border: 1px solid;
+  padding: 0.5em 1em;
+  text-align: left;
+}
+
+.dark .obsidian-markdown th,
+.dark .obsidian-markdown td {
+  border-color: #404040;
+}
+
+.obsidian-markdown:not(.dark) th,
+.obsidian-markdown:not(.dark) td {
+  border-color: #d4d4d4;
+}
+
+.dark .obsidian-markdown th {
+  background-color: #262626;
+  color: #ffffff;
+}
+
+.obsidian-markdown:not(.dark) th {
+  background-color: #f5f5f5;
+  color: #0a0a0a;
+}
+
+/* Obsidian markdown links */
+.dark .obsidian-markdown .link {
+  color: #a3a3a3;
+  text-decoration: none;
+}
+
+.dark .obsidian-markdown .link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.obsidian-markdown:not(.dark) .link {
+  color: #525252;
+  text-decoration: none;
+}
+
+.obsidian-markdown:not(.dark) .link:hover {
+  color: #0a0a0a;
+  text-decoration: underline;
+}
+
+/* Obsidian markdown blockquotes */
+.obsidian-markdown blockquote {
+  border-left: 4px solid;
+  padding-left: 1em;
+  margin: 1em 0;
+  font-style: italic;
+}
+
+.dark .obsidian-markdown blockquote {
+  border-color: #525252;
+  color: #a3a3a3;
+}
+
+.obsidian-markdown:not(.dark) blockquote {
+  border-color: #d4d4d4;
+  color: #525252;
+}
+
+/* Obsidian markdown task items */
+.obsidian-markdown .task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.25em 0;
+}
+
+.obsidian-markdown .task-item input[type="checkbox"] {
+  margin: 0;
+  cursor: not-allowed;
+}
+
+/* KaTeX dark mode support */
+.dark .katex {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.dark .katex .mord,
+.dark .katex .mop,
+.dark .katex .mbin,
+.dark .katex .mrel,
+.dark .katex .mopen,
+.dark .katex .mclose,
+.dark .katex .mpunct,
+.dark .katex .minner {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.dark .katex .frac-line {
+  border-bottom-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.dark .katex .vlist-t {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.dark .katex .sqrt > .root {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Light mode KaTeX */
+.katex {
+  color: rgba(0, 0, 0, 0.9);
+  font-size: 1.1em;
+}
+
+/* LaTeX/KaTeX styling */
+.obsidian-markdown .math-display {
+  display: block;
+  margin: 1.5em 0;
+  text-align: center;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+.obsidian-markdown .math-inline {
+  display: inline;
+  padding: 0 0.2em;
+}
+
+/* Better math display blocks */
+.math.math-display {
+  display: block;
+  text-align: center;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  padding: 1em 0;
+}
+
+.math.math-inline {
+  display: inline;
+}
+
+/* Markdown content KaTeX support */
+.markdown-content .katex-display {
+  margin: 1.5em 0;
+  overflow: auto;
+  padding: 0.5em 0;
+}
+
+.markdown-content .katex {
+  font-size: 1.1em;
+}
+
+/* Remove any backgrounds from KaTeX rendering */
+.katex,
+.katex * {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* Ensure proper math spacing without backgrounds */
+.katex-display,
+.katex-html {
+  background: none !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+/* Glassmorphism effect */
+.glassmorphism {
+  backdrop-filter: blur(10px);
+}
+
+/* Loading animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Image optimization */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent text selection on UI elements */
+button, .no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Better tap targets for mobile */
+@media (hover: none) and (pointer: coarse) {
+  button, a, input, textarea, select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
